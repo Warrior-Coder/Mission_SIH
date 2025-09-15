@@ -1,0 +1,82 @@
+{
+  "name": "DWLRStation",
+  "type": "object",
+  "properties": {
+    "station_id": {
+      "type": "string",
+      "description": "Unique DWLR station identifier"
+    },
+    "station_name": {
+      "type": "string",
+      "description": "Human readable station name"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Station latitude coordinate"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Station longitude coordinate"
+    },
+    "state": {
+      "type": "string",
+      "description": "State where station is located"
+    },
+    "district": {
+      "type": "string",
+      "description": "District where station is located"
+    },
+    "block": {
+      "type": "string",
+      "description": "Block/Tehsil where station is located"
+    },
+    "well_depth": {
+      "type": "number",
+      "description": "Total depth of well in meters"
+    },
+    "static_water_level": {
+      "type": "number",
+      "description": "Static water level in meters below ground"
+    },
+    "current_water_level": {
+      "type": "number",
+      "description": "Current water level in meters below ground"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "maintenance"
+      ],
+      "default": "active",
+      "description": "Station operational status"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "moderate",
+        "critical"
+      ],
+      "default": "safe",
+      "description": "Water level risk assessment"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last data update timestamp"
+    },
+    "installation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Station installation date"
+    }
+  },
+  "required": [
+    "station_id",
+    "station_name",
+    "latitude",
+    "longitude"
+  ]
+}

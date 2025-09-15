@@ -1,0 +1,54 @@
+{
+  "name": "SystemNotification",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification content"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "error",
+        "success"
+      ],
+      "default": "info",
+      "description": "Notification type"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium",
+      "description": "Notification priority"
+    },
+    "station_id": {
+      "type": "string",
+      "description": "Related station ID if applicable"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether notification has been read"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Notification expiration timestamp"
+    }
+  },
+  "required": [
+    "title",
+    "message"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "WaterLevelReading",
+  "type": "object",
+  "properties": {
+    "station_id": {
+      "type": "string",
+      "description": "DWLR station identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Reading timestamp"
+    },
+    "water_level": {
+      "type": "number",
+      "description": "Water level in meters below ground"
+    },
+    "temperature": {
+      "type": "number",
+      "description": "Water temperature in Celsius"
+    },
+    "battery_voltage": {
+      "type": "number",
+      "description": "Sensor battery voltage"
+    },
+    "signal_strength": {
+      "type": "number",
+      "description": "Communication signal strength"
+    },
+    "quality_flag": {
+      "type": "string",
+      "enum": [
+        "good",
+        "fair",
+        "poor",
+        "error"
+      ],
+      "default": "good",
+      "description": "Data quality assessment"
+    }
+  },
+  "required": [
+    "station_id",
+    "timestamp",
+    "water_level"
+  ]
+}

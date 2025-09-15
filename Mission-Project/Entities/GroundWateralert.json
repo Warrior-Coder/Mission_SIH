@@ -1,0 +1,58 @@
+{
+  "name": "GroundwaterAlert",
+  "type": "object",
+  "properties": {
+    "station_id": {
+      "type": "string",
+      "description": "DWLR station identifier"
+    },
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "critical_depletion",
+        "rapid_decline",
+        "sensor_malfunction",
+        "recharge_event"
+      ],
+      "description": "Type of alert generated"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "description": "Alert severity level"
+    },
+    "message": {
+      "type": "string",
+      "description": "Alert message description"
+    },
+    "threshold_value": {
+      "type": "number",
+      "description": "Threshold value that triggered alert"
+    },
+    "current_value": {
+      "type": "number",
+      "description": "Current value that exceeded threshold"
+    },
+    "is_resolved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether alert has been resolved"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Alert resolution timestamp"
+    }
+  },
+  "required": [
+    "station_id",
+    "alert_type",
+    "severity",
+    "message"
+  ]
+}

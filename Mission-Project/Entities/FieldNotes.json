@@ -1,0 +1,61 @@
+{
+  "name": "FieldNote",
+  "type": "object",
+  "properties": {
+    "station_id": {
+      "type": "string",
+      "description": "DWLR station identifier"
+    },
+    "author_email": {
+      "type": "string",
+      "description": "Email of field officer who created note"
+    },
+    "note_type": {
+      "type": "string",
+      "enum": [
+        "maintenance",
+        "observation",
+        "anomaly",
+        "repair",
+        "calibration"
+      ],
+      "description": "Type of field note"
+    },
+    "title": {
+      "type": "string",
+      "description": "Note title/summary"
+    },
+    "content": {
+      "type": "string",
+      "description": "Detailed note content"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "File URLs for attachments"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium",
+      "description": "Note priority level"
+    },
+    "is_resolved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether issue has been resolved"
+    }
+  },
+  "required": [
+    "station_id",
+    "author_email",
+    "title",
+    "content"
+  ]
+}
